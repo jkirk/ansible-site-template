@@ -18,6 +18,9 @@ It should hold and describe everything to get you started.
 ```
 
 * Put host in `[site]` of [hosts](hosts)
+* Set usernames in [bootstrap.yml](bootstrap.yml#L34)
+* Set usernames in [site-base.yml](site-base.yml)
+* Add public SSH-key in `files/ssh/$USERNAME.pub`
 * (optional) Set the variable `template_dns_server` (i.e. via `group_vars/all`)
 * If the given host is a PBS:
 
@@ -32,13 +35,13 @@ It should hold and describe everything to get you started.
   * Remove Proxmox apt sources enterprise.list file
 
   ```console
-    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pbs-enterprise.list' $host
+    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pbs-enterprise.list' --ssh-common-args='-o PreferredAuthentications=password' $host
   ```
 
 * If the given host is a PVE:
 
-  * Put host in `[proxmox]` of [hosts](hosts)
-  * Put the following line in `group_vars/proxmox.yml`:
+  * Put host in `[pve]` of [hosts](hosts)
+  * Put the following line in `group_vars/pve.yml`:
 
   ```yaml
   ---
@@ -48,12 +51,8 @@ It should hold and describe everything to get you started.
   * Remove Proxmox apt sources enterprise.list file
 
   ```console
-    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pve-enterprise.list' $host
+    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pve-enterprise.list' --ssh-common-args='-o PreferredAuthentications=password' $host
   ```
-
-* Set administration users in [bootstrap.yml](bootstrap.yml#L34)
-* Set administration users in [site-base.yml](site-base.yml)
-* Add public SSH-key in `files/ssh/$USERNAME.pub`
 
 ## Overview Ansible roles
 
