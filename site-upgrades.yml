@@ -1,11 +1,33 @@
 ---
+# Setup configuration for unattended-upgrades
+# ansible-playbook site-upgrades.yml
 
 - name: Setup site wide unattended-upgrades configuration
-  hosts: site
-  become: yes
-  vars_files:
-    - [ "vars/unattended_{{ ansible_distribution_release }}.yml", "vars/unattended_default.yml" ]
+  hosts: site !pve !pbs
+  become: true
   roles:
-    - role: jnv.unattended-upgrades
-      unattended_minimal_steps: true
+    - role: hifis.toolkit.unattended_upgrades
+      unattended_mail: "tech@example.com"
+      unattended_mail_only_on_error: true
       unattended_remove_unused_dependencies: true
+      unattended_minimal_steps: true
+      unattended_origins_patterns: [
+        "origin=*",
+      ]
+      # see group_vars/samba.yml for unattended_package_blacklist
+
+- name: Setup Proxmox specific unattended-upgrades configuration
+  hosts: pve pbs
+  become: true
+  roles:
+    - role: hifis.toolkit.unattended_upgrades
+      unattended_mail: "tech@example.com"
+      unattended_mail_only_on_error: true
+      unattended_remove_unused_dependencies: true
+      unattended_minimal_steps: true
+      unattended_origins_patterns: [
+        "origin=Debian,codename=${distro_codename},label=Debian",
+        "origin=Debian,codename=${distro_codename},label=Debian-Security",
+        "origin=Debian,codename=${distro_codename}-security,label=Debian-Security",
+      ]
+      # see group_vars/samba.yml for unattended_package_blacklist
