@@ -42,3 +42,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Ansible file location for ansible-lint
           ANSIBLE_DIRECTORY: .
+          # enable fix mode for Markdown files with Prettier
+          FIX_MARKDOWN_PRETTIER: true
