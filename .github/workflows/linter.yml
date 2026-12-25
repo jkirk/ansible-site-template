@@ -1,15 +1,18 @@
 ---
 name: Lint Code Base
 
-#
 # Documentation:
 #
 # * https://docs.github.com/en/actions/learn-github-actions/workflow-syntax-for-github-actions
-# * https://github.com/marketplace/actions/super-linter
-#
+# * https://github.com/super-linter/super-linter/tree/v9.0.0#get-started
 
-# Run this workflow every time a new commit pushed to your repository
-on: push
+# Run this workflow every time a new commit pushed to the repository
+# and on a pull request against master
+on: # yamllint disable-line rule:truthy
+  push: null
+  pull_request:
+    branches:
+      - master
 
 permissions: {}
 
@@ -25,21 +28,17 @@ jobs:
       statuses: write
 
     steps:
-      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
-      - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
-      - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
-      # Checks out a copy of your repository on the ubuntu-latest machine
-      - name: Check out code
-        uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           # Full git history is needed to get a proper list of changed files within `super-linter`
           fetch-depth: 0
-      - run: echo "💡 The ${{ github.repository }} repository has been cloned to the runner."
+          persist-credentials: false
 
-      # Runs the Super-Linter action
       - name: Super-linter
-        uses: super-linter/super-linter/slim@v7.1.0
+        uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854  # v9.0.0
         env:
+          # To report GitHub Actions status checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VALIDATE_ANSIBLE: false
-          FILTER_REGEX_EXCLUDE: ^.github/
+          # Ansible file location for ansible-lint
+          ANSIBLE_DIRECTORY: .
