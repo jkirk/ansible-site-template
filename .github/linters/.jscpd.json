@@ -1,0 +1,12 @@
+{
+  "threshold": 3,
+  "minTokens": 50,
+  "minLines": 5,
+  "mode": "mild",
+  "format": ["javascript", "typescript", "python"],
+  "ignore": ["README.de.md", "**.ansible/roles/**", "**/node_modules/**", "**/dist/**", "**/*.min.js"],
+  "ignorePattern": ["(?s)\\A/\\*.*?\\*/"],
+  "reporters": ["console", "html"],
+  "output": "report",
+  "absolute": false
+}
