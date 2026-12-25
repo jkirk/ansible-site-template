@@ -14,7 +14,7 @@ It should hold and describe everything to get you started.
   % git clone --depth=1 --branch=master https://github.com/jkirk/ansible-site-template myproject-ansible
   % rm -rf ./myproject-ansible/.git
   % cd ./myproject-ansible
-  % ansible-galaxy -r requirements.yml install
+  % ansible-galaxy install -r requirements.yml
 ```
 
 * Put host in `[site]` of [hosts](hosts)
