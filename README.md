@@ -35,7 +35,8 @@ It should hold and describe everything to get you started.
   * Remove Proxmox apt sources enterprise.list file
 
   ```console
-    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pbs-enterprise.list' --ssh-common-args='-o PreferredAuthentications=password' $host
+    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pbs-enterprise.list' $host
+    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pbs-enterprise.sources' $host
   ```
 
 * If the given host is a PVE:
@@ -51,7 +52,8 @@ It should hold and describe everything to get you started.
   * Remove Proxmox apt sources enterprise.list file
 
   ```console
-    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pve-enterprise.list' --ssh-common-args='-o PreferredAuthentications=password' $host
+    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pve-enterprise.list' $host
+    ❯ ansible -u root --ask-pass -b -m file -a 'state=absent path=/etc/apt/sources.list.d/pve-enterprise.sources' $host
   ```
 
 ## Overview Ansible roles
