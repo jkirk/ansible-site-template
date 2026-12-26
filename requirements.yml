@@ -1,11 +1,11 @@
 ---
 roles:
 - src: https://github.com/donat-b/ansible-restic-rest
-  version: e73253b
+  version: a88d4bc
   name: donat-b.restic-rest
 
 - src: https://github.com/jkirk/ansible-role-base.git
-  version: f507553
+  version: 3f6b92e
   name: jkirk.base
 
 - src: https://github.com/jkirk/ansible-role-checkmkagent.git
@@ -25,7 +25,7 @@ roles:
   name: jkirk.template
 
 - src: https://github.com/jkirk/ansible-role-user.git
-  version: 026ab68
+  version: 92bbdbf
   name: jkirk.user
 
 - src: https://github.com/jkirk/ansible-role-website.git
